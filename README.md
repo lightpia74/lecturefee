@@ -48,7 +48,7 @@
 ## 검증
 - `build.py --check` OK (미치환 토큰 0 · 외부 리소스 0 · 네트워크 호출 코드 0 · 금지어 0 · pro 체험 요소/외부 URL 0 · demo 강의 4건·잠금 3종·워터마크·대기자 폼·형제 51 · 엘루 WebP 파비콘+배지 2곳 · 정적 2D SVG 0)
 - `tests/qa.py` — **186/186 통과**. 정적 검사 + 정식판(Python 독립 모델 대조: calcTax 16케이스·invertGross 11케이스·예시 5건 20항목 전수·annualSummary·orgStats·monthlyStats·splitGuide·compareCalc · CSV 2종 전문 일치·수식 주입 · JSON 백업/복원/거부/정규화 · A4 3종 PDF · 다쪽 경고 · 1440/390) + 체험판(배너·잠금 3종·대기자 폼·형제 51·예시 4건·워터마크 PDF·로드/JSON 절단·390). 결과는 `tests/qa_report.json`.
-- `tests/live_check.py` — **31/31 통과**. 실서버 HTTP 200 · SHA-256 == dist/demo/index.html · 라이브 체험판 동작.
+- `tests/live_check.py` — **32/32 통과**. 실서버 HTTP 200 · SHA-256 == dist/demo/index.html · 라이브 체험판 동작.
 - 산출물 크기·해시: `dist/pro/index.html` 130,931B (SHA-256 `90f0b2f8e4372b1d663a83c215fa73cee80a7005295a2e09d5d89bae91da7988`) · `dist/demo/index.html` 147,408B (SHA-256 `6821268e76d5b3d0db226bae230319d3cfba2093f6e6e385bfec7fa0076ea1c9`) · `dist/판매용/LectureFeeKit_v1.0.zip` 161,842B (SHA-256 `cdb13441e6e841e9b05ba8d480431327d6a1207d93b437871b9573b0ac538dd4`) · 사용안내.txt 17,415B · 사용안내.pdf 4쪽 130,262B.
 
 ## 공개 (GitHub Pages)
