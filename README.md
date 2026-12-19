@@ -47,11 +47,12 @@
 
 ## 검증
 - `build.py --check` OK (미치환 토큰 0 · 외부 리소스 0 · 네트워크 호출 코드 0 · 금지어 0 · pro 체험 요소/외부 URL 0 · demo 강의 4건·잠금 3종·워터마크·대기자 폼·형제 51 · 엘루 WebP 파비콘+배지 2곳 · 정적 2D SVG 0)
-- `tests/qa.py` — 정적 검사 + 정식판(Python 독립 모델 대조: calcTax 16케이스·invertGross 11케이스·예시 5건 20항목 전수·annualSummary·orgStats·monthlyStats·splitGuide·compareCalc · CSV 2종 전문 일치·수식 주입 · JSON 백업/복원/거부/정규화 · A4 3종 PDF · 다쪽 경고 · 1440/390) + 체험판(배너·잠금 3종·대기자 폼·형제 51·예시 4건·워터마크 PDF·로드/JSON 절단·390). 결과는 `tests/qa_report.json`.
-- `tests/live_check.py` — 실서버 HTTP 200 · SHA-256 == dist/demo/index.html · 라이브 체험판 동작.
+- `tests/qa.py` — **183/183 통과**. 정적 검사 + 정식판(Python 독립 모델 대조: calcTax 16케이스·invertGross 11케이스·예시 5건 20항목 전수·annualSummary·orgStats·monthlyStats·splitGuide·compareCalc · CSV 2종 전문 일치·수식 주입 · JSON 백업/복원/거부/정규화 · A4 3종 PDF · 다쪽 경고 · 1440/390) + 체험판(배너·잠금 3종·대기자 폼·형제 51·예시 4건·워터마크 PDF·로드/JSON 절단·390). 결과는 `tests/qa_report.json`.
+- `tests/live_check.py` — **31/31 통과**. 실서버 HTTP 200 · SHA-256 == dist/demo/index.html · 라이브 체험판 동작.
+- 산출물 크기·해시: `dist/pro/index.html` 130,333B (SHA-256 `893d54b187156ced2a19bc494df5313a52087b269606b4a03f6845c4107e8e33`) · `dist/demo/index.html` 146,810B (SHA-256 `730b984751aa257a46629bca8386035c181273ed67577bee6715f3ecc1659bab`) · `dist/판매용/LectureFeeKit_v1.0.zip` 161,477B (SHA-256 `26645994528473129da7b8d20bb9731a2e3ad0f27f2700a964e76478b69e528c`) · 사용안내.txt 17,357B · 사용안내.pdf 4쪽 130,095B.
 
 ## 공개 (GitHub Pages)
-- **https://lightpia74.github.io/lecturefee/** — 저장소 `lightpia74/lecturefee`.
+- **https://lightpia74.github.io/lecturefee/** — 저장소 `lightpia74/lecturefee` (공개 · main /(root) Pages · 커밋 `861f117` Upload LectureFeeKit demo (index.html) and README) · HTTP 200 · 146,810B · SHA-256 == `dist/demo/index.html` (`730b9847…69bab`) · 업로드 사본 `../publish_20261219z/lecturefee/`
 - `gh` 토큰 무효(403) → 브라우저 GitHub 세션 `/new`(Public + Add README) → `/upload/main`에 index.html·README.md 2개 연달아 첨부 → Commit → Settings > Pages main /(root) → 약 40초 뒤 200. (`browser_close` 호출 안 함)
 
 ## 증빙 (`../evidence_20261219/`)
