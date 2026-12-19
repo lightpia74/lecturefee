@@ -269,6 +269,7 @@ table.ledger tr.best td{background:#eef8f1}
     <div class="field" style="flex:1 1 150px"><label for="lOrgType">기관유형</label><select id="lOrgType"><option value="public">공공기관</option><option value="corp">기업</option><option value="univ">대학·교육기관</option><option value="assoc">협회·단체</option></select></div>
     <div class="field" style="flex:2 1 230px"><label for="lTitle">강의명 (필수)</label><input type="text" id="lTitle" maxlength="100" placeholder="예: 생성형 AI 업무 자동화 실무" autocomplete="off"></div>
     <div class="field" style="flex:0 1 150px"><label for="lDate">강의일</label><input type="date" id="lDate"></div>
+    <div class="field" style="flex:0 1 110px"><label for="lTime">시작 시각 (선택)</label><input type="time" id="lTime"></div>
     <div class="field" style="flex:0 1 120px"><label for="lHours">강의 시간 (시간)</label><input type="number" id="lHours" min="0" max="24" step="0.5" inputmode="decimal" placeholder="3"></div>
   </div>
   <div class="row">
@@ -611,7 +612,7 @@ function normalizeSettings(s){
   return d;
 }
 function defaultLecture(){
-  return { id: '', orgName: '', orgType: 'public', title: '', date: '', hours: 0, taxType: 'other', feeType: 'before', fee: 0,
+  return { id: '', orgName: '', orgType: 'public', title: '', date: '', time: '', hours: 0, taxType: 'other', feeType: 'before', fee: 0,
            train: 0, fuel: 0, toll: 0, lodging: 0, otherExp: 0, status: 'planned', paidDate: '', memo: '' };
 }
 function normalizeLecture(l, i){
@@ -622,6 +623,7 @@ function normalizeLecture(l, i){
   d.orgType = ORG_TYPES[l.orgType] ? l.orgType : 'public';
   if (typeof l.title === 'string') d.title = l.title.slice(0, 100);
   d.date = isYmd(l.date) ? l.date : '';
+  d.time = /^([01]\d|2[0-3]):[0-5]\d$/.test(String(l.time || '')) ? String(l.time) : '';
   d.hours = Math.min(24, Math.max(0, Math.round(toNum(l.hours) * 100) / 100));
   d.taxType = (l.taxType === 'business') ? 'business' : 'other';
   d.feeType = (l.feeType === 'after') ? 'after' : 'before';
@@ -812,19 +814,19 @@ function sampleState(){
     settings: { name: '윤서진', title: 'AI·디지털 전환 강사', tel: '010-2345-6789', email: 'lecture.yoon@example.com',
                 account: '신한은행 110-123-456789 (윤서진)', bizNo: '', year: '2026', defaultTax: 'other', otherBase: '52000000' },
     lectures: [
-      { id: 'l1', orgName: '서울특별시 인재개발원', orgType: 'public', title: '생성형 AI 업무 자동화 실무', date: '2026-03-12', hours: 3,
+      { id: 'l1', orgName: '서울특별시 인재개발원', orgType: 'public', title: '생성형 AI 업무 자동화 실무', date: '2026-03-12', time: '14:00', hours: 3,
         taxType: 'other', feeType: 'before', fee: 900000, train: 52000, fuel: 0, toll: 0, lodging: 0, otherExp: 0,
         status: 'paid', paidDate: '2026-03-27', memo: '공공기관 일시 강연료 — 기타소득 8.8% 적용' },
-      { id: 'l2', orgName: '한빛테크(주)', orgType: 'corp', title: 'AI 시대의 업무 생산성', date: '2026-04-18', hours: 4,
+      { id: 'l2', orgName: '한빛테크(주)', orgType: 'corp', title: 'AI 시대의 업무 생산성', date: '2026-04-18', time: '10:00', hours: 4,
         taxType: 'business', feeType: 'before', fee: 1200000, train: 0, fuel: 60000, toll: 12000, lodging: 0, otherExp: 0,
         status: 'paid', paidDate: '2026-05-10', memo: '기업 사업소득 3.3% — 주유비·통행료 실비' },
-      { id: 'l3', orgName: '한국대학교 미래교육원', orgType: 'univ', title: '디지털 전환 특강', date: '2026-06-05', hours: 2,
+      { id: 'l3', orgName: '한국대학교 미래교육원', orgType: 'univ', title: '디지털 전환 특강', date: '2026-06-05', time: '15:00', hours: 2,
         taxType: 'other', feeType: 'after', fee: 800000, train: 0, fuel: 0, toll: 0, lodging: 80000, otherExp: 0,
         status: 'paid', paidDate: '2026-06-20', memo: '세후 80만 원 기준 세전 역산 — 대전 1박 숙박비' },
-      { id: 'l4', orgName: '대한마케팅협회', orgType: 'assoc', title: '퍼포먼스 마케팅 실전', date: '2026-09-15', hours: 6,
+      { id: 'l4', orgName: '대한마케팅협회', orgType: 'assoc', title: '퍼포먼스 마케팅 실전', date: '2026-09-15', time: '09:30', hours: 6,
         taxType: 'business', feeType: 'before', fee: 1500000, train: 0, fuel: 0, toll: 8000, lodging: 0, otherExp: 0,
         status: 'unpaid', paidDate: '', memo: '협회 정산 지연 — 10월 초 입금 예정' },
-      { id: 'l5', orgName: '서울특별시 인재개발원', orgType: 'public', title: '공공데이터 활용 실습', date: '2026-11-20', hours: 1,
+      { id: 'l5', orgName: '서울특별시 인재개발원', orgType: 'public', title: '공공데이터 활용 실습', date: '2026-11-20', time: '16:00', hours: 1,
         taxType: 'other', feeType: 'before', fee: 100000, train: 0, fuel: 0, toll: 0, lodging: 0, otherExp: 0,
         status: 'planned', paidDate: '', memo: '과세최저한(125,000원 이하) — 원천징수 0%' }
     ]
@@ -885,7 +887,7 @@ function renderLectures(){
       '<div class="chead"><b>' + esc(l.title || '(강의명 없음)') + '</b>' + (active ? ' <span class="badge">편집 중</span>' : '') +
         ' <span class="badge ' + (c.taxType === 'business' ? 'b-biz' : 'b-other') + '">' + esc(TAX_TYPES[c.taxType]) + '</span>' +
         ' <span class="badge ' + STATUS_CLASS[l.status] + '">' + esc(STATUS[l.status]) + '</span></div>' +
-      '<div class="cmeta">' + esc(l.date || '날짜 미정') + ' · ' + esc(l.orgName || '기관 미정') + ' <span class="badge ' + ORG_CLASS[l.orgType] + '">' + esc(ORG_TYPES[l.orgType]) + '</span> · ' + fmtH(c.hours) + '시간</div>' +
+      '<div class="cmeta">' + esc((l.date || '날짜 미정') + (l.time ? ' ' + l.time : '')) + ' · ' + esc(l.orgName || '기관 미정') + ' <span class="badge ' + ORG_CLASS[l.orgType] + '">' + esc(ORG_TYPES[l.orgType]) + '</span> · ' + fmtH(c.hours) + '시간</div>' +
       '<div class="cmeta2">세전 ' + num(c.gross) + '원 · 원천세 ' + num(c.taxTotal) + '원 → 순수익 <b>' + num(c.netFee) + '원</b> · 실비 ' + num(c.expenseTotal) + '원 · 입금 <b>' + num(c.totalDeposit) + '원</b></div>' +
       '<div class="cact"><button type="button" class="ghost sm" data-lact="load" data-id="' + esc(l.id) + '">불러오기</button>' +
       '<button type="button" class="ghost sm" data-lact="dup" data-id="' + esc(l.id) + '">복제</button>' +
@@ -925,6 +927,7 @@ function syncFormUI(){
   $('lOrgType').value = l.orgType;
   $('lTitle').value = l.title || '';
   $('lDate').value = l.date || '';
+  $('lTime').value = l.time || '';
   $('lHours').value = l.hours ? String(l.hours) : '';
   $('lTaxType').value = l.taxType;
   $('lFeeType').value = l.feeType;
@@ -1134,7 +1137,7 @@ function confirmSheetHtml(l, c){
     '</div>' +
     '<div class="sh-info">' +
     shInfo('강사명', st.name) + shInfo('소개 · 직함', st.title) + shInfo('연락처', st.tel) + shInfo('이메일', st.email) +
-    shInfo('기관명', l.orgName) + shInfo('기관유형', ORG_TYPES[l.orgType]) + shInfo('강의일', l.date) + shInfo('강의 시간', fmtH(c.hours) + '시간') +
+    shInfo('기관명', l.orgName) + shInfo('기관유형', ORG_TYPES[l.orgType]) + shInfo('강의일시', (l.date || '-') + (l.time ? ' ' + l.time : '')) + shInfo('강의 시간', fmtH(c.hours) + '시간') +
     shInfo('강의명', l.title) + shInfo('소득유형', TAX_TYPES[c.taxType]) + shInfo('계약 강사료 (세전)', num(c.gross) + '원') + shInfo('총 입금액 (실비 포함)', num(c.totalDeposit) + '원') +
     '</div>' +
     '<div class="sh-body-line">위 강사는 아래와 같이 <b>강의를 수행</b>하였으며, 강사료 정산 내역이 기재된 내용과 같음을 확인합니다.</div>' +
@@ -1168,7 +1171,7 @@ function settleSheetHtml(l, c){
     '<div class="sh-formno">정산번호 ' + esc(docNo(l)) + '<br>출력일 ' + esc(todayYmd()) + '<br>지급상태 ' + esc(STATUS[l.status]) + (l.paidDate ? ' · 입금일 ' + esc(l.paidDate) : '') + '</div>' +
     '</div>' +
     '<div class="sh-info">' +
-    shInfo('강사명', st.name) + shInfo('기관명', l.orgName) + shInfo('기관유형', ORG_TYPES[l.orgType]) + shInfo('강의일', l.date) +
+    shInfo('강사명', st.name) + shInfo('기관명', l.orgName) + shInfo('기관유형', ORG_TYPES[l.orgType]) + shInfo('강의일시', (l.date || '-') + (l.time ? ' ' + l.time : '')) +
     shInfo('강의명', l.title) + shInfo('강의 시간', fmtH(c.hours) + '시간') + shInfo('소득유형', TAX_TYPES[c.taxType]) + shInfo('금액 기준', FEE_TYPES[c.feeType]) +
     shInfo('입금 계좌', st.account) + shInfo('사업자등록번호', st.bizNo) + shInfo('연락처', st.tel) + shInfo('이메일', st.email) +
     '</div>' +
@@ -1463,7 +1466,7 @@ function deleteLecture(id){
 
 /* ================= 공통 갱신 · 토스트 · 인쇄 ================= */
 var FMAP = {
-  lOrgName: ['orgName', 'str'], lTitle: ['title', 'str'], lDate: ['date', 'str'], lHours: ['hours', 'num'],
+  lOrgName: ['orgName', 'str'], lTitle: ['title', 'str'], lDate: ['date', 'str'], lTime: ['time', 'str'], lHours: ['hours', 'num'],
   lFee: ['fee', 'int'], lPaidDate: ['paidDate', 'str'], lTrain: ['train', 'int'], lFuel: ['fuel', 'int'],
   lToll: ['toll', 'int'], lLodging: ['lodging', 'int'], lOtherExp: ['otherExp', 'int'], lMemo: ['memo', 'str']
 };
@@ -1474,7 +1477,7 @@ function applyField(id, el){
   if (!m) return;
   var k = m[0], t = m[1];
   if (t === 'str') {
-    var lim = (id === 'lMemo') ? 200 : (id === 'lTitle' ? 100 : (id === 'lOrgName' ? 80 : 20));
+    var lim = (id === 'lMemo') ? 200 : (id === 'lTitle' ? 100 : (id === 'lOrgName' ? 80 : (id === 'lTime' ? 5 : 20)));
     l[k] = String(el.value == null ? '' : el.value).slice(0, lim);
   } else if (t === 'int') {
     l[k] = Math.min(1000000000, Math.max(0, toInt(el.value)));
@@ -1482,6 +1485,7 @@ function applyField(id, el){
     l[k] = Math.min(24, Math.max(0, toNum(el.value)));
   }
   if (id === 'lDate' || id === 'lPaidDate') l[k] = isYmd(el.value) ? el.value : '';
+  if (id === 'lTime') l.time = /^([01]\d|2[0-3]):[0-5]\d$/.test(el.value) ? el.value : '';
   saveLectures();
 }
 function applySetting(id, el){
