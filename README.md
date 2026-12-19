@@ -23,7 +23,7 @@
 6. **⑤ 연간 결산 · 분리과세 vs 종합합산 가이드** — 연간 KPI 6칸 · 300만 원 한도 판정 상자(연간 기타소득금액 = 기타소득 강사료 × 40%) · 유불리 판정(다른 종합소득 과세표준 → 한계세율×1.1 vs 분리과세 22%, 절감/추가납부 추정) · 기관별 집계 표 · 월별 집계 표 · 연간 안내.
 7. **⑥ A4 서류 인쇄** — **강의 확인서**(기관 확인 담당자 서명·직인란) · **출강 정산서**(강사료 정산 + 출장 실비 + 총 입금액·입금 계좌) · **연간 출강 이력서**(출강 이력 표 + 기관별·월별 요약 + 300만 원 판정). 강의 확인서·출강 정산서는 강의 1건당 A4 1쪽, 연간 출강 이력서는 강의 수에 따라 2쪽 이상 자동 분할(예상 쪽수 경고).
 8. **⑦ 저장 · CSV 2종 · JSON** — `LectureFeeKit_출강대장_YYYY.csv`(27열 + [요약] 3줄) · `LectureFeeKit_기관월별집계_YYYY.csv`(기관별·월별·요약) — UTF-8 BOM·CRLF·수식 주입 방어 · `LectureFeeKit_백업_YYYY-MM-DD.json` 백업/복원(손상·다른 앱·버전·강의 없음 거부, 잘못된 값 정규화) · 전체 초기화 2회 확인.
-9. **체험판 vs 정식판** — 체험판: **강의 4건** 제한(추가·복제 차단, 로드·JSON 복원 절단) · 출강대장 CSV·집계 CSV·JSON 잠금 카드 3종(`data-lock` csv/stats/json) · 인쇄 워터마크 “체험판 — 출강정산킷 정식판 아님” · 대기자 폼(`entry.1834814202`) · 형제 무료 도구 **51개**(1~50호 + Receipt2CSV) · 배너·처음부터 시작. 정식판: 무제한 · 워터마크 0 · CSV 2종·JSON · 외부 링크 0.
+9. **체험판 vs 정식판** — 체험판: **강의 4건** 제한(추가·복제 차단, 로드·JSON 복원 절단) · 출강대장 CSV·집계 CSV·JSON 잠금 카드 3종(`data-lock` csv/stats/json) · 인쇄 워터마크 “체험판 — 출강정산킷 정식판 아님” · 대기자 폼(`entry.1834814202`) · 형제 무료 도구 **51개**(1~50호 + Receipt2CSV · 50호는 `brokertax/` 복비세금킷) · 배너·처음부터 시작. 정식판: 무제한 · 워터마크 0 · CSV 2종·JSON · 외부 링크 0.
 10. **개인정보** — localStorage 키 `lecturefee_v1_settings`·`lecturefee_v1_lectures`·`lecturefee_v1_active` 3개. 서버 전송 0, fetch/XHR/sendBeacon 0, 외부 CDN·폰트 0.
 
 ## 계산 규칙 (JS `calcTax()` / `calcLecture()` ↔ Python 독립 모델)
@@ -49,10 +49,10 @@
 - `build.py --check` OK (미치환 토큰 0 · 외부 리소스 0 · 네트워크 호출 코드 0 · 금지어 0 · pro 체험 요소/외부 URL 0 · demo 강의 4건·잠금 3종·워터마크·대기자 폼·형제 51 · 엘루 WebP 파비콘+배지 2곳 · 정적 2D SVG 0)
 - `tests/qa.py` — **186/186 통과**. 정적 검사 + 정식판(Python 독립 모델 대조: calcTax 16케이스·invertGross 11케이스·예시 5건 20항목 전수·annualSummary·orgStats·monthlyStats·splitGuide·compareCalc · CSV 2종 전문 일치·수식 주입 · JSON 백업/복원/거부/정규화 · A4 3종 PDF · 다쪽 경고 · 1440/390) + 체험판(배너·잠금 3종·대기자 폼·형제 51·예시 4건·워터마크 PDF·로드/JSON 절단·390). 결과는 `tests/qa_report.json`.
 - `tests/live_check.py` — **32/32 통과**. 실서버 HTTP 200 · SHA-256 == dist/demo/index.html · 라이브 체험판 동작.
-- 산출물 크기·해시: `dist/pro/index.html` 130,931B (SHA-256 `90f0b2f8e4372b1d663a83c215fa73cee80a7005295a2e09d5d89bae91da7988`) · `dist/demo/index.html` 147,408B (SHA-256 `6821268e76d5b3d0db226bae230319d3cfba2093f6e6e385bfec7fa0076ea1c9`) · `dist/판매용/LectureFeeKit_v1.0.zip` 161,842B (SHA-256 `cdb13441e6e841e9b05ba8d480431327d6a1207d93b437871b9573b0ac538dd4`) · 사용안내.txt 17,415B · 사용안내.pdf 4쪽 130,262B.
+- 산출물 크기·해시: `dist/pro/index.html` 130,931B (SHA-256 `90f0b2f8e4372b1d663a83c215fa73cee80a7005295a2e09d5d89bae91da7988`) · `dist/demo/index.html` 147,435B (SHA-256 `8a77c515280837f43468767d8d9506890fb0cab5ce698964e1cebfa841b528bf`) · `dist/판매용/LectureFeeKit_v1.0.zip` 161,842B (SHA-256 `1a3e0ab405fb799fc05c7559cf5e76eccd80b841e08709dba0c8c643696818ba`) · 사용안내.txt 17,415B · 사용안내.pdf 4쪽 130,262B.
 
 ## 공개 (GitHub Pages)
-- **https://lightpia74.github.io/lecturefee/** — 저장소 `lightpia74/lecturefee` (공개 · main /(root) Pages · 커밋 `861f117` Upload LectureFeeKit demo (index.html) and README → `9ad15e0` Add lecture start time (강의일시) field) · HTTP 200 · 147,408B · SHA-256 == `dist/demo/index.html` (`6821268e…6ea1c9`) · 업로드 사본 `../publish_20261219z/lecturefee/`
+- **https://lightpia74.github.io/lecturefee/** — 저장소 `lightpia74/lecturefee` (공개 · main /(root) Pages · 커밋 `861f117` Upload LectureFeeKit demo (index.html) and README → `9ad15e0` Add lecture start time (강의일시) field) · HTTP 200 · 147,435B · SHA-256 == `dist/demo/index.html` (`8a77c515…528bf`) · 업로드 사본 `../publish_20261219z/lecturefee/`
 - `gh` 토큰 무효(403) → 브라우저 GitHub 세션 `/new`(Public + Add README) → `/upload/main`에 index.html·README.md 2개 연달아 첨부 → Commit → Settings > Pages main /(root) → 약 40초 뒤 200. (`browser_close` 호출 안 함)
 
 ## 증빙 (`../evidence_20261219/`)
